@@ -62,7 +62,7 @@ class CommonFunction:
         logger.setLevel(logging.INFO)
         return logger
 
-#Below Code is use to Take the data from Excel Sheet
+#Below Code is used to Take the data from Excel Sheet
 
     @staticmethod
     def getDataFromExcel(rowIndex,colIndex):
