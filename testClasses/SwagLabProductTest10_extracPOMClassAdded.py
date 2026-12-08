@@ -14,7 +14,9 @@ from utilityClasses.UtilityFile import CommonFunction
 
 class Test_SwagLabProduct:
 
-    def test_TC3_veirfyProductName(self,openBrowser ,request):
+    logger=CommonFunction.loggen()
+
+    def test_TC3_veirfyProductName(self,openBrowser,request):
         driver=openBrowser
         CommonFunction.loginToApp(driver)
 
@@ -47,7 +49,6 @@ class Test_SwagLabProduct:
             self.logger.info("--Exp Result--"+ str(expProductSize))
             CommonFunction.captureSS(driver, request.node.name)
             assert False
-
 
     def test_TC5_veirfyProductPrice(self, openBrowser, request):
         driver = openBrowser
@@ -84,10 +85,8 @@ class Test_SwagLabProduct:
             assert False
 
     @pytest.mark.product
-    def test_TC7_E2E_Flow(self, openBrowser, request):
-        self.logger=CommonFunction.loggen()
+    def test_TC7_E2E_Floew(self, openBrowser, request):
         driver = openBrowser
-
         CommonFunction.loginToApp(driver)
 
         homeObj = SwagLabHomePage(driver)
@@ -115,7 +114,7 @@ class Test_SwagLabProduct:
 
         checkoutComplete=SwagLabCheckoutCompletePage(driver)
         actOrderPlacedMsg=checkoutComplete.getOrderPlacedMsg()
-        expOrderPlacedMsg=CommonFunction.getDataFromExcel(8,4)
+        expOrderPlacedMsg=CommonFunction.getDataFromExcel(9,1)
         if actOrderPlacedMsg == expOrderPlacedMsg:
             self.logger.info("--Act & Exp Order placed msg match--")
             assert True
